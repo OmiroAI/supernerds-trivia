@@ -2,9 +2,13 @@
 
 **One shared screen. Everyone plays on their phone.**
 
-Self-hosted trivia for live events, with a guided setup wizard, clear saved-answer
-feedback and games that survive a refresh or restart. Start with the wizard;
-you do not need to edit configuration files.
+A **Kahoot-style trivia game you host yourself**. Questions appear on the shared
+screen, players answer on their phones, and the room sees the reveals and rankings.
+The host runs everything from the screen view, while your questions and game data
+stay on your own computer.
+
+Start with the guided setup wizard—no configuration-file editing required. Players
+get clear saved-answer feedback, and games survive a refresh or restart.
 
 [Get started](#start-with-the-setup-wizard) · [Screenshots](docs/SCREENSHOTS.md) · [Documentation](docs/README.md) · [SuperNerds](https://supernerds.club)
 

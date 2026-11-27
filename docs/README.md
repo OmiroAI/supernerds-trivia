@@ -2,6 +2,10 @@
 
 [← Project README](../README.md)
 
+If you know Kahoot, the format will feel familiar: a shared question screen,
+answers on phones, then reveals and rankings. SuperNerds Trivia runs on your own
+host, with local game data and host controls built into the screen view.
+
 Start with the setup wizard, run the included demo, then prepare your own quiz.
 Linux is the primary host; Windows and Mac use Docker Desktop as an alternative.
 
