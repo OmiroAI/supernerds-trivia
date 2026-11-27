@@ -1,4 +1,7 @@
-# Run Trivia on Windows or Mac
+# Windows and Mac — alternative deployment
+
+The primary route is [Linux with Docker Engine](DEPLOYMENT.md). This guide is the
+alternative for people using Docker Desktop on Windows or Mac.
 
 You need a computer that stays awake during the game, Docker Desktop, and this
 repository. You do **not** need Node, Git, an Ubuntu terminal, or a paid server.
@@ -40,7 +43,9 @@ Setup offers four choices:
 | **3. Internet, your own domain** | Phones on Wi-Fi or mobile data | Cloudflare domain and tunnel token |
 | **4. Internet demo, no domain** | Anyone with the temporary link | Internet; no domain or account |
 
-Setup prints a six-digit host PIN. Keep it private. It also saves it in the
+Setup asks for a local app port and a six-digit host PIN. Press Enter to keep the
+default port and generate a PIN (or keep your existing one). Setup prints the PIN
+when it creates or changes it. Keep it private. It also saves it in the
 local `.env` file, so you can recover it later. Start checks the questions, starts
 the containers and opens `/screen` in your browser. Expand **Host settings** and
 enter the PIN. Touch **Sound** to enable audio. Players open `/play` or scan the QR.
@@ -119,7 +124,8 @@ procedure to archive that game and activate a new bank.
 
 Questions and media live in `local/`. Players, answers and game archives live in
 a persistent Docker volume. **Stop does not delete that volume.** Setup keeps
-existing questions and PINs, and backs up prior connection settings to `backups/`.
+existing questions and keeps the PIN unless you choose a new one. It backs up
+prior connection settings to `backups/`.
 
 Keep the installation folder, especially `.env`, `.tunnel.env` and `local/`.
 New desktop installations record a unique `COMPOSE_PROJECT_NAME` in `.env`, which
@@ -163,8 +169,8 @@ the wizard deliberately refuses to change their configuration.
   the launcher window before closing it.
 - **Docker cannot share the folder:** allow the extracted folder in Docker Desktop's
   file-sharing settings if requested. Keep it on a local drive you can write to.
-- **Port already in use:** change `PORT=3100` in `.env` to an unused port such as
-  `3102`, then rerun Setup and Start. For LAN, choose a different Wi-Fi port too.
+- **Port already in use:** rerun Setup and choose an unused local app port such as
+  `3102`, then run Start. For LAN, choose a different Wi-Fi port too.
 - **Phone cannot join:** check the selected route. `localhost` only works on the
   host computer. For LAN check Wi-Fi, IP and firewall; for a tunnel check the
   hostname, token and origin. Try the address printed by Start directly.

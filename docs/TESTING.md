@@ -79,3 +79,14 @@ and was stopped after verification. No load/capacity claim is made for Quick Tun
 Before recommending a particular laptop for an event, complete this short native
 check on it: extract ZIP, run Setup and Start, join from a phone, submit a vote,
 pause, Stop, Start and confirm the vote remains. Check the QR after changing modes.
+
+## Linux-first setup verification — 2026-11-27
+
+The Linux `./trivia` entry point and shared setup wizard passed **21 automated
+checks (0 failures)**, including PIN/port changes, invalid-input rejection and
+preservation of existing configuration. A separate temporary installation also
+passed a real terminal run of `./trivia setup`, Docker build/start, HTTP health
+and screen checks, wizard reconfiguration, and Stop retaining its data volume.
+The terminal run required no manual configuration edits. These checks used only
+sample questions and isolated Docker resources; production data was not touched.
+Windows/Mac native-platform limitations listed above still apply.

@@ -5,11 +5,11 @@ Git. Never put an official quiz under `examples/` or `public/`.
 
 ## First game
 
-1. Run **Setup Trivia** on Windows/Mac, or the manual setup command from the README.
+1. Run `./trivia setup` on Linux, or **Setup Trivia** on Windows/Mac.
 2. Open `local/game.json` in a text editor.
 3. Give it a unique `id`, such as `my-event-01`, and a display `title`.
 4. Replace the example questions. Keep JSON commas and double quotes intact.
-5. Run **Start Trivia** to validate and start it. For manual deployments:
+5. Run `./trivia start` (or **Start Trivia**) to validate and start it. For manual deployments:
 
 ```sh
 docker compose run --rm trivia node scripts/check-quiz.mjs local/game.json
@@ -136,14 +136,14 @@ The image is optional. Omit the entire object to go directly to final rankings.
 
 1. Make a backup using the operations guide.
 2. Edit `local/game.json`, giving the next event a **new, unique `id`**.
-3. For a **desktop installation**, run **Stop Trivia**, then open PowerShell
-   (Windows) or Terminal (Mac) in the app folder and run:
+3. For a **wizard-managed installation**, run `./trivia stop` (or **Stop Trivia**),
+   then open a terminal in the app folder (PowerShell on Windows) and run:
 
 ```sh
 docker compose run --rm --no-deps trivia node scripts/activate-game.mjs local/game.json --server-stopped
 ```
 
-Then run **Start Trivia** to restore your chosen proxy/tunnel too. The activation
+Then run `./trivia start` (or **Start Trivia**) to restore your chosen proxy/tunnel too. The activation
 command validates the new questions before changing the database.
 
 For **manual deployments**, validate, stop the server, activate, and restart:

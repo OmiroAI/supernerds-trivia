@@ -1,24 +1,113 @@
-# Deploy on your own computer
+# Deploy on Linux
 
-For **Windows and Mac**, start with the [desktop setup guide](DESKTOP.md). Its
-Setup/Start/Stop launchers handle the Compose commands and joining URL for you.
-This page covers manual deployments and existing reverse proxies.
+Linux with **Docker Engine and the Compose plugin** is the primary deployment
+route. A terminal or SSH session is enough; no desktop environment or host Node
+installation is required. Windows/Mac users can use the
+[alternative Docker Desktop launchers](DESKTOP.md).
 
-Start with the README's manual Docker setup. The app listens on container port **3100**.
-Open `/screen` on the shared display and `/play` on phones. `/health` should return
-`{"ok":true}`. Keep the computer awake and disable automatic sleep for the event.
+## Install and start
 
-Choose the address first, set `PUBLIC_URL` in `.env`, and run `docker compose up -d`.
-It must be the address **players** can reach, with no `/play` suffix. It controls
-the joining QR code. Phones on 4G/5G cannot reach your computer's private LAN IP.
+Install Docker Engine and its Compose plugin using
+[Docker's instructions for your Linux distribution](https://docs.docker.com/engine/install/).
+Start the service and make sure your chosen user can run `docker info` and
+`docker compose version`. Follow Docker's
+[Linux post-installation instructions](https://docs.docker.com/engine/install/linux-postinstall/)
+for service startup and user access. Use the same user to run setup and subsequent
+commands so local file ownership stays consistent.
 
-| Situation | Use |
-| --- | --- |
-| Trying it on one computer | `http://localhost:3100` |
-| Everyone on the same trusted Wi-Fi, no domain | LAN reverse proxy below |
-| Home computer, own domain, players on mobile data | Cloudflare Tunnel below |
-| Public server with a domain | Caddy HTTPS below |
-| Quick external demo, no domain/account | Temporary Quick Tunnel below |
+Install Git using your distribution's package manager, then:
+
+```sh
+git clone https://github.com/OmiroAI/supernerds-trivia.git
+cd supernerds-trivia
+./trivia setup
+./trivia start
+```
+
+Alternatively, download and extract the repository ZIP and use `bash trivia setup`
+and `bash trivia start` from the extracted folder. The first run downloads images
+and builds the app. If the repository is private, GitHub access is required.
+
+## Configure with the wizard
+
+Normal setup requires **no manual configuration-file edits**. The wizard asks for:
+
+1. **Access mode** from the table below.
+2. **Local app port**, normally 3100, bound only to the host's loopback interface.
+3. **Host PIN**: enter six digits, or press Enter to generate one. On subsequent
+   runs, Enter keeps the existing PIN. Changing it invalidates old host sessions.
+4. **Route-specific details**: LAN IP/port, or your HTTPS hostname and tunnel token.
+
+| Mode | Who can join? | What the wizard needs |
+| --- | --- | --- |
+| 1 — Private preview | Only this computer | No additional details |
+| 2 — Wi-Fi / LAN | Phones on the same trusted network | Computer's private IPv4 address; proxy port defaults to 8080 |
+| 3 — Your domain / Cloudflare Tunnel | Phones on Wi-Fi or mobile data | HTTPS hostname and connector token |
+| 4 — Temporary internet demo | Anyone with the temporary link | No domain or account; Start finds the URL automatically |
+
+The wizard saves `.env` and, when needed, `.tunnel.env` locally, outside Git.
+These are implementation/storage files; rerun `./trivia setup` to change settings,
+then `./trivia start` to apply them. Existing questions, saved games and the
+installation's volume identity are preserved. Old settings are backed up under
+`backups/`. Setup never changes DNS, router settings or firewall rules.
+
+For **LAN**, confirm the suggested IP belongs to the intended network, especially
+when using a VPN. Check access from a phone on that Wi-Fi and allow the selected
+proxy port only on the trusted network. Phones on mobile data cannot reach a
+private LAN address. Plain HTTP does not encrypt PINs or registration data.
+
+For **your domain**, first create a remotely managed tunnel in Cloudflare and a
+public hostname such as `quiz.example.com`. Set its origin to **`http://trivia:3100`**,
+keep WebSockets enabled, and bypass caching for that hostname. Paste only the
+connector token into the wizard; Start runs the connector container. No incoming
+router ports are needed. Keep your existing website's hostname/DNS unchanged.
+See [Cloudflare's tunnel instructions](https://developers.cloudflare.com/tunnel/get-started/).
+
+For a **temporary demo**, Start creates a Quick Tunnel and updates the joining QR.
+Its public address changes on each Start. Quick Tunnels have no uptime guarantee
+and a 200 in-flight-request limit; use a named tunnel for a real internet event,
+especially one with 200 players.
+[Cloudflare's Quick Tunnel limits](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/).
+
+## Operate the server
+
+```sh
+./trivia start   # Validate questions, build and start; resume saved progress
+./trivia stop    # Stop app and proxy/tunnel; keep the persistent volume
+```
+
+Start prints the full `/screen` and `/play` addresses. On a headless Linux server,
+open the printed address from a reachable display/phone; `localhost` refers to the
+server itself. A private preview on an SSH server is reachable with SSH forwarding,
+for example `ssh -L 3100:127.0.0.1:3100 user@server` using the configured app port.
+Open `http://localhost:3100/screen` on that SSH client while the session is active.
+Use LAN/tunnel mode when inviting players.
+
+Containers use `restart: unless-stopped`. Keep Docker enabled at boot and the
+computer awake. Closing SSH does not stop the game. If you intentionally use Stop,
+run Start to bring it back. Pause an active question before a planned shutdown;
+otherwise its saved deadline may expire while offline.
+
+The app listens on container port **3100**, whatever host port you choose.
+`/health` returns `{"ok":true}`. See the [operations guide](OPERATIONS.md) for
+backups, restore and event-day steps, and the [question guide](QUESTIONS.md) for
+local quiz content and images.
+
+## Advanced: manual Compose and existing proxies
+
+The following recipes are optional for operators managing infrastructure directly.
+They use explicit environment/configuration files instead of the wizard. For a
+new manual installation, initialize the local files first:
+
+```sh
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/app -w /app node:24-bookworm-slim node scripts/setup.mjs
+```
+
+Use one method consistently. Wizard-managed installs should use `./trivia start`
+to include the selected overlay automatically. Existing installations with an
+external `LOCAL_CONTENT_DIR` must continue using manual Compose; the wizard
+refuses to modify them. The manual examples below use port 80 for their LAN proxy,
+while the wizard defaults to port 8080.
 
 ## Same Wi-Fi, no domain: Caddy reverse proxy
 

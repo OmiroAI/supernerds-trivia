@@ -4,32 +4,44 @@ A small self-hosted trivia game: one shared screen, one phone per player or team
 SQLite persistence, and host controls protected by a PIN. No accounts or paid
 backend. Questions and event data stay on your computer.
 
-## Start on your computer
+## Linux — recommended deployment
 
-**Windows and Mac:** install Docker Desktop, download and extract this repository,
-then double-click **Setup Trivia** and **Start Trivia** (`.cmd` on Windows,
-`.command` on Mac). No Git, Node installation or Ubuntu terminal is required.
-
-**[Windows/Mac step-by-step guide](docs/DESKTOP.md)** covers same-Wi-Fi access,
-a domain through Cloudflare Tunnel, and a temporary public demo without a domain.
-**Stop Trivia** keeps saved games; Start resumes them.
-
-**Linux or manual terminal setup:** install Docker Engine with Compose and Git:
+Install **Docker Engine with the Compose plugin** and Git. Docker Desktop and a
+host Node installation are not required. Then:
 
 ```sh
 git clone https://github.com/OmiroAI/supernerds-trivia.git
 cd supernerds-trivia
-docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/app -w /app node:24-bookworm-slim node scripts/setup.mjs
-docker compose up -d --build
+./trivia setup
+./trivia start
 ```
 
-Open **http://localhost:3100/screen**. Expand **Host settings** and enter the
-six-digit `HOST_PIN` from your local `.env` file. Try the player view at
-**http://localhost:3100/play**. The supplied quiz is a short mechanical demo,
-not an official event's question bank.
+The **interactive setup wizard** asks how players will connect, which port to use,
+and whether to choose a six-digit host PIN or generate one. Choose a private
+preview, same-Wi-Fi access, your domain through Cloudflare Tunnel, or a temporary
+public demo. It saves configuration locally; **you do not need to edit `.env`**.
 
-`localhost` only works on this computer. To let people join from phones, follow
-**[Deployment: LAN, reverse proxy, domain or no domain](docs/DEPLOYMENT.md)**.
+Start prints the screen and player addresses. Open `/screen`, expand **Host
+settings**, and enter the PIN shown during setup. For private preview, the default
+addresses are **http://localhost:3100/screen** and **http://localhost:3100/play**.
+The supplied quiz is a short demo, not an official event's question bank.
+
+```sh
+./trivia stop    # Keeps saved games
+./trivia start   # Resumes them
+./trivia setup   # Change settings; run start again afterwards
+```
+
+**[Linux deployment guide](docs/DEPLOYMENT.md)** covers installation, phone access,
+Cloudflare Tunnel and existing reverse proxies. Questions remain in
+`local/game.json`; participants and progress remain in SQLite.
+
+### Windows and Mac alternatives
+
+Install Docker Desktop, download and extract this repository, then double-click
+**Setup Trivia** and **Start Trivia** (`.cmd` on Windows, `.command` on Mac).
+These use the same setup wizard and local configuration.
+[Windows/Mac instructions](docs/DESKTOP.md).
 
 ## Write your questions
 
@@ -59,9 +71,8 @@ leaderboard breaks, two-option questions, and safely starting the next event.
 
 ## Run the event
 
-1. Use **Setup Trivia** to choose how phones connect, then **Start Trivia**.
-   For manual installations, set `PUBLIC_URL` and use the appropriate Compose
-   files from the deployment guide. The QR code points to that address.
+1. Run `./trivia setup`, then `./trivia start` (or the Windows/Mac launchers).
+   The QR code uses the address selected in the wizard.
 2. Open `/screen`, unlock the host controls, and tap **Sound** to enable audio.
 3. Players scan the QR code, register, and keep their recovery codes.
 4. Tap **Start**. Voting opens immediately; music plays during the first ten seconds.

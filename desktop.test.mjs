@@ -42,3 +42,15 @@ test('desktop wizard refuses external content installations without changing the
  const root=fixture(t),text='HOST_PIN=123456\nLOCAL_CONTENT_DIR=/private/event\n';writeFileSync(join(root,'.env'),text);
  assert.throws(()=>configure(root,{mode:'local'}),/external private content/);assert.equal(readFileSync(join(root,'.env'),'utf8'),text);assert.equal(existsSync(join(root,'local')),false);
 });
+test('setup can choose port and PIN without editing configuration files',t=>{
+ const root=fixture(t);configure(root,{mode:'local',appPort:'3102',hostPin:'654321'});
+ assert.equal(desktopConfig(root).url,'http://localhost:3102');assert.equal(readEnv(join(root,'.env')).HOST_PIN,'654321');
+ const project=desktopConfig(root).project;
+ configure(root,{mode:'lan',ip:'192.168.1.42',appPort:'3103',hostPin:'456789'});
+ assert.equal(desktopConfig(root).port,'3103');assert.equal(desktopConfig(root).project,project);assert.equal(readEnv(join(root,'.env')).HOST_PIN,'456789');
+});
+test('invalid wizard PIN or app port cannot alter existing settings',t=>{
+ const root=fixture(t);configure(root,{mode:'local'});const before=readFileSync(join(root,'.env'),'utf8');
+ for(const options of [{hostPin:'123'},{hostPin:'abcdef'},{hostPin:'123456\nPORT=8080'},{appPort:'80'},{appPort:'invalid'},{mode:'lan',ip:'192.168.1.42',appPort:'8080',lanPort:'8080'}])assert.throws(()=>configure(root,{mode:'local',...options}));
+ assert.equal(readFileSync(join(root,'.env'),'utf8'),before);assert.equal(readdirSync(join(root,'backups')).length,0);
+});

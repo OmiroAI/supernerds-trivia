@@ -1,0 +1,14 @@
+#!/bin/bash
+# Linux entry point; also usable from a macOS terminal.
+set -euo pipefail
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+case "${1:-help}" in
+  setup|start|stop)
+    if [ "$#" -ne 1 ]; then echo 'Usage: ./trivia setup|start|stop' >&2; exit 2; fi
+    exec bash "$root/scripts/desktop.sh" "$1"
+    ;;
+  help|-h|--help)
+    printf '%s\n' 'SuperNerds Trivia — Linux / Docker Engine' '' './trivia setup  Configure access, port and PIN interactively' './trivia start  Start or resume the saved game' './trivia stop   Stop without deleting saved games' '' 'Guide: docs/DEPLOYMENT.md' 'Windows/Mac alternative: docs/DESKTOP.md'
+    ;;
+  *) echo 'Usage: ./trivia setup|start|stop' >&2; exit 2;;
+esac

@@ -34,13 +34,15 @@ export function lanAddress(value){
  if(!(a===10||a===192&&b===168||a===172&&b>=16&&b<=31))throw Error('Use the private Wi-Fi/LAN address (10.x, 172.16–31.x or 192.168.x)');
  return value;
 }
-export function configure(root,{mode,ip,lanPort=8080,url,token,uid=process.getuid?.()||1000,gid=process.getgid?.()||1000}={}){
+export function configure(root,{mode,ip,lanPort=8080,url,token,hostPin,appPort:requestedPort,uid=process.getuid?.()||1000,gid=process.getgid?.()||1000}={}){
  if(!modes.includes(mode))throw Error('Choose a connection mode');
  const file=join(root,'.env'),fresh=!existsSync(file),old=readEnv(file);
  if(old.LOCAL_CONTENT_DIR&&!['local','./local'].includes(old.LOCAL_CONTENT_DIR))throw Error('This installation uses external private content. Keep using the manual deployment guide; the desktop wizard will not modify it.');
  if(old.HOST_PIN&&!/^\d{6}$/.test(old.HOST_PIN))throw Error('The existing HOST_PIN is invalid. Fix it in .env; it will not be replaced automatically.');
- const appPort=port(old.PORT||3100),updates={DESKTOP_MODE:mode,BIND_ADDRESS:'127.0.0.1',PORT:appPort};
- if(!old.HOST_PIN)updates.HOST_PIN=String(randomInt(100000,1000000));
+ if(hostPin!==undefined&&!/^\d{6}$/.test(hostPin))throw Error('The host PIN must contain exactly six digits');
+ const appPort=port(requestedPort??old.PORT??3100),updates={DESKTOP_MODE:mode,BIND_ADDRESS:'127.0.0.1',PORT:appPort};
+ if(hostPin!==undefined)updates.HOST_PIN=hostPin;
+ else if(!old.HOST_PIN)updates.HOST_PIN=String(randomInt(100000,1000000));
  if(!old.APP_UID)updates.APP_UID=uid;
  if(!old.APP_GID)updates.APP_GID=gid;
  if(fresh)updates.COMPOSE_PROJECT_NAME='supernerds-'+randomBytes(5).toString('hex');
