@@ -1,29 +1,76 @@
-# Check a change without touching an event
+# Testing and verification
+
+[← Project README](../README.md) · [Documentation](README.md)
+
+Tests use temporary databases, synthetic quizzes and isolated Docker volumes.
+Never point a test or screenshot script at the live event.
+
+## Current verification
+
+Last verified: **27 November 2026**.
+
+| Check | Result |
+| --- | --- |
+| Automated suite | **27 passed, 0 failed** |
+| Screen + five independent phone browsers, complete demo game | Passed |
+| Concurrent answers, phone refresh, reveal refresh and tied winners | Passed |
+| Footer and layout at 320, 360, 390 and 430px; phone landscape | Passed |
+| Shared-screen footer stays clear of host controls | Passed at 1440 × 900 |
+| Linux wizard, build/start, reconfiguration and Stop retaining data | Passed |
+| Docker image: amd64 and arm64 runtime checks | Passed; ARM uses QEMU emulation |
+| Container setup, QR, saved answer/host session after restart, non-root runtime | Passed |
+| LAN Caddy HTTP/WebSocket proxy and temporary public tunnel | Passed in isolated checks |
+| PowerShell launcher with a real Docker engine | Passed in PowerShell 7.4 on Linux |
+| Native Windows/macOS launching, firewall prompts and file sharing | Not yet tested on those operating systems |
+| Docker Hub push and anonymous pull | Pending registry credentials |
+
+The automated suite covers registration and consent, duplicate names, voting and
+answer changes, locking/automatic reveal, scoring/ties, corrections, pause,
+idempotent commands, recovery/device transfer, restart, frozen question banks,
+new-event archival, private reports, configuration validation and publication guards.
+It also exercises 200 synthetic players with bounded state views and persistence.
+
+**Network limits:** synthetic-player tests do not reproduce a venue's Wi-Fi or
+200 independent mobile connections. The five-phone browser test submits concurrently,
+but is not a 200-browser load test. Quick Tunnels are for demonstrations, not a
+capacity guarantee. Native ARM hardware and Windows/Mac GUI behavior require
+separate checks even when Linux ARM emulation passes.
 
 ## Automated checks
+
+Use Node 24 or newer:
 
 ```sh
 npm ci
 npm test
+```
+
+Stage intended changes, then check the public source/history guard:
+
+```sh
 npm run check:public
 ```
 
-The Node tests use temporary SQLite databases and example content. They cover
-validation, registration, duplicate names, privacy, answer changes, locking,
-automatic reveal, scoring/ties, manual corrections, pause, idempotent commands,
-recovery, restart, 200 synthetic players, new-event archival and private reports.
-`check:public` examines the Git index and reachable history; stage changes before running
-it. Review diffs too: an ignore list cannot recognize every possible secret.
+The guard rejects known private artifacts and permits only six named, reviewed
+demo screenshots. Inspect diffs yourself too: it cannot recognize every secret or
+piece of personal information pasted into ordinary source or an approved image.
 
 ## Full browser rehearsal
 
-Use Node 24 and Docker. Install the browser, create a separate fixture and image:
+These commands are for a Linux/macOS terminal with Node 24 and Docker. Install
+Chromium, create a separate fixture and build an image:
 
 ```sh
 npx playwright install chromium
 node scripts/create-smoke-fixture.mjs
 docker build -t supernerds-smoke .
-docker run --rm --name trivia-smoke -p 127.0.0.1:3101:3100 -e HOST_PIN=654321 -e PUBLIC_URL=http://localhost:3101 -e QUIZ_PATH=/app/local/game.json -v "$PWD/local/smoke":/app/local:ro -v /app/data supernerds-smoke
+docker run --rm --name trivia-smoke \
+  -p 127.0.0.1:3101:3100 \
+  -e HOST_PIN=654321 -e PUBLIC_URL=http://localhost:3101 \
+  -e APP_UID="$(id -u)" -e APP_GID="$(id -g)" \
+  -e QUIZ_PATH=/app/local/game.json \
+  -v "$PWD/local/smoke":/app/local:ro -v /app/data \
+  supernerds-smoke
 ```
 
 In another terminal in the same checkout:
@@ -32,86 +79,59 @@ In another terminal in the same checkout:
 TRIVIA_TEST_URL=http://localhost:3101 TRIVIA_TEST_PIN=654321 npm run test:e2e
 ```
 
-The script refuses to run unless the target is an empty `smoke-demo` game. It uses
-one shared-screen browser and five independent phone contexts, submits answers
-concurrently, checks saved votes, refreshes a phone and screen, and finishes with
-expected tied rankings. The fixture uses short timers and no real participant data.
+The script refuses anything except an empty `smoke-demo` game. It uses one shared
+screen and five phone contexts, submits answers concurrently, checks confirmations,
+refreshes a phone and screen, and reaches expected tied final rankings. No real
+participant data is used. Stop `trivia-smoke` afterward; its anonymous data volume
+is disposable. Use a fresh container for the next run. Fixture creation refuses
+to overwrite an existing local quiz.
 
-Stop `trivia-smoke` when finished. Its anonymous data volume is disposable and
-never shares the production Compose volume. Create a fresh container for each run.
-The known PIN above is only for this localhost demo, never a real event.
+## Documentation screenshots
 
-## Release verification
+Create the dedicated screenshot fixture and start another isolated container:
 
-The open-source preparation passed all 12 automated tests, a Docker image build,
-Compose configuration validation and the complete screen/five-phone browser run.
-The browser run used a plain-HTTP container IP to exercise LAN operation. This is
-separate from real network testing: check actual display, phones and connectivity
-before the event. No claim is made about untested carriers or venue networks.
+```sh
+node scripts/create-screenshot-fixture.mjs
+docker run --rm --name trivia-screenshots \
+  -p 127.0.0.1:3102:3100 \
+  -e HOST_PIN=654321 -e PUBLIC_URL=https://trivia.example.test \
+  -e APP_UID="$(id -u)" -e APP_GID="$(id -g)" \
+  -e QUIZ_PATH=/app/local/game.json \
+  -v "$PWD/local/screenshots":/app/local:ro -v /app/data \
+  supernerds-smoke
+```
 
-## Desktop launcher verification — 2026-11-27
+In another terminal:
 
-These checks used synthetic demo questions in two separate temporary folders with
-spaces in their names, unique Compose projects and separate SQLite volumes.
-Production containers, credentials and official event data were not used.
+```sh
+TRIVIA_TEST_URL=http://localhost:3102 TRIVIA_TEST_PIN=654321 node e2e/screenshots.mjs
+```
 
-| Check | Result |
-| --- | --- |
-| Automated suite, including seven desktop configuration tests | **19 passed, 0 failed** |
-| Bash syntax and PowerShell parser | Passed |
-| Bash Start builds, validates questions and starts a real container | Passed |
-| Stop then Start retains player, saved answer, paused timer and host session | Passed |
-| Change local mode to LAN; Caddy serves HTTP and upgrades `/ws` | Passed |
-| PowerShell Start with real Docker engine, run inside PowerShell 7.4 on Linux | Passed |
-| PowerShell temporary-demo setup finds a public URL and recreates the app with it | Passed |
-| Temporary public HTTPS health/player page and WebSocket upgrade | Passed |
-| Joining QR matches the generated public `/play` URL | Passed |
-| Named-tunnel settings validation, token separation and reuse | Passed in automated tests; no new named tunnel provisioned |
-| Native Windows PowerShell 5.1, double-click launch, firewall and file sharing | **Not yet tested on Windows** |
-| Native macOS double-click launch, file sharing, Intel/Apple silicon execution | **Not yet tested on Mac** |
+The script requires an empty `screenshot-demo`, creates fictional registrations
+and writes the six PNGs in `docs/screenshots/`. It also checks footer attribution,
+touch-target size, narrow-phone overflow and clearance above the host toolbar.
+Review every image before committing. The fixed PIN and example-domain QR are
+only for these disposable fixtures. Stop the screenshot container afterward.
 
-The pinned cloudflared image advertises both Linux amd64 and arm64. That check is
-not a substitute for running Docker Desktop on Apple silicon. LAN proxy checks
-bound the test port to loopback; physical phones, Wi-Fi isolation and OS firewall
-prompts were not exercised. The temporary public tunnel used only sample content
-and was stopped after verification. No load/capacity claim is made for Quick Tunnels.
+## Container release checks
 
-Before recommending a particular laptop for an event, complete this short native
-check on it: extract ZIP, run Setup and Start, join from a phone, submit a vote,
-pause, Stop, Start and confirm the vote remains. Check the QR after changing modes.
+```sh
+docker build -t supernerds-trivia:check .
+TRIVIA_TEST_IMAGE=supernerds-trivia:check node scripts/smoke-image.mjs
+```
 
-## Linux-first setup verification — 2026-11-27
+The image smoke script creates and removes its own named volume. It tests the
+interactive setup, HTTP, a saved vote, restart recovery, host session, QR,
+unprivileged app process and absence of baked-in private data. It rereads Docker's
+port mapping after restart because an ephemeral port may change.
 
-The Linux `./trivia` entry point and shared setup wizard passed **21 automated
-checks (0 failures)**, including PIN/port changes, invalid-input rejection and
-preservation of existing configuration. A separate temporary installation also
-passed a real terminal run of `./trivia setup`, Docker build/start, HTTP health
-and screen checks, wizard reconfiguration, and Stop retaining its data volume.
-The terminal run required no manual configuration edits. These checks used only
-sample questions and isolated Docker resources; production data was not touched.
-Windows/Mac native-platform limitations listed above still apply.
+The **Container release** workflow builds and runs the same checks for
+`linux/amd64` and `linux/arm64`, then publishes only when explicitly requested and
+registry credentials are configured. See the [release guide](CONTAINER.md#maintainers-build-and-publish).
 
-## Prebuilt container verification — 2026-11-27
+## Rehearse on the event hardware
 
-**25 automated tests passed, 0 failed.** The container release rehearsal also
-passed actual image builds and runtime checks on **linux/amd64** and
-**linux/arm64 under QEMU emulation**:
-
-- Interactive setup with a persistent volume and no configuration-file editing.
-- Health and screen HTTP responses, registration and answer submission.
-- Container restart retaining the confirmed answer, paused question and host session.
-- Joining QR matching the saved public URL, and a non-root application process.
-- Fresh unmounted image containing no saved configuration, participant database,
-  local content directory, Git history or environment files.
-
-The existing environment-variable deployment also passed a separate local
-compatibility check. The first local smoke run reused an ephemeral host port
-across restart; Docker reassigned that port. The harness now reads the mapping
-again after restart, and the local and CI reruns passed.
-
-[Release rehearsal run](https://github.com/OmiroAI/supernerds-trivia/actions/runs/46028185563)
-completed successfully with **publishing disabled**. Docker Hub login, push and
-anonymous pull are **not yet verified** because registry credentials are absent.
-Native Windows/Mac checks remain separate from Linux ARM emulation. All checks
-used disposable resources and synthetic participant data; the live event was not
-restarted or modified.
+Before an event, use the actual display and at least one phone: scan the QR,
+submit/change a vote, wait for reveal, refresh both devices, pause, stop/start the
+app and confirm recovery. Check audio, host controls, sleep settings and the
+chosen public/LAN route. Keep the rehearsal separate from the real event.

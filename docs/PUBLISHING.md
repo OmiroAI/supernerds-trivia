@@ -1,5 +1,7 @@
 # Keep event data out of the repository
 
+[← Project README](../README.md) · [Documentation](README.md)
+
 Store private content only in `local/`, the SQLite volume and private backup
 locations. `examples/game.json` is deliberately synthetic. Event photos, official
 question banks, results, emails, consent exports, databases and secrets must never
@@ -22,7 +24,9 @@ git diff --cached
 ```
 
 The push guard and CI check reject known private directories, databases, CSVs,
-archives, symlinks, non-example JSON banks and unapproved image/font files. They
+archives, symlinks, non-example JSON banks and unapproved image/font files. Six explicitly named
+`docs/screenshots/*.png` captures are allowed after visual review; they must come
+from the synthetic demo, never a real event. They
 check the index and reachable history, so merging old private commits is blocked. It cannot identify arbitrary personal data pasted into
 an otherwise ordinary source file. Review every change.
 

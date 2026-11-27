@@ -1,5 +1,7 @@
 # Deploy on Linux
 
+[← Project README](../README.md) · [Documentation](README.md)
+
 For a prebuilt image without a source checkout, see the [container guide](CONTAINER.md).
 Its first Docker Hub publication is pending credentials. This page covers the
 source-based wizard and existing infrastructure.

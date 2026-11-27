@@ -1,5 +1,25 @@
 # Backups, recovery and event day
 
+[← Project README](../README.md) · [Documentation](README.md)
+
+Use this runbook for a source/Compose installation. For raw Docker containers,
+use the [image guide's backup and update commands](CONTAINER.md#back-up-and-update).
+The recovery behavior is the same for both routes.
+
+## Event-day checklist
+
+| When | What to do |
+| --- | --- |
+| Before doors open | Rehearse with the actual display and a phone. Check QR joining, saved-vote feedback and sound. |
+| Before starting | Back up. Plug the host into power, disable sleep, open `/screen` and unlock host controls. |
+| During play | Let the timer reveal answers, then tap **Next**. Use **Pause** if interrupted. |
+| After the winner | Make a final backup before resetting or activating another event. |
+
+The **H** key hides/shows the host bar. Touch controls remain at the bottom.
+Corrections recompute scores; revisiting a question does not award duplicate points.
+Email lookup helps locate a registration, but is not proof of identity. Use a
+recovery code or verify the person before host-assisted recovery.
+
 ## What is saved
 
 SQLite is authoritative. `game.sqlite` stores the active state, registered players,
@@ -55,20 +75,6 @@ reveals immediately if that deadline has passed; pause before a planned shutdown
 Very old databases from before the game archive schema need their archived app
 version. The public release refuses to silently replace unrecognized legacy data.
 
-## Event-day checklist
-
-1. Validate `local/game.json` and run a separate rehearsal.
-2. Set the correct public URL, check QR joining on a phone, and back up.
-3. Stop the computer sleeping; plug in power and test display audio.
-4. Open `/screen`, enter the host PIN, and display the lobby.
-5. Start voting, then advance after each reveal. Use **Pause** if interrupted.
-6. Save a final backup before resetting anything or preparing another event.
-
-The H key hides/shows the host bar. Touch controls remain at the bottom. The
-host can lock early, reveal, revisit questions, correct answers and adjust points.
-Email lookup helps find a registration but is not proof of identity. Use recovery
-codes or verify the person before host-assisted recovery.
-
 ## Recovery during play
 
 - **Phone refresh:** saved votes and identity restore from the server and browser
@@ -87,8 +93,9 @@ docker compose logs --tail=100 trivia
 curl -fsS http://localhost:3100/health
 ```
 
-To update: back up, `git pull`, then `docker compose up -d --build`. Include the
-same `-f compose.tunnel.yaml` or `-f compose.proxy.yaml` overlay if you use it.
+For a wizard-managed installation: back up, `git pull`, then `./trivia start`.
+For manual Compose: back up, pull the source, then run `docker compose up -d --build`
+with the same tunnel/proxy overlays you used originally.
 Do not run two application processes against the same database.
 
 ## Private reports

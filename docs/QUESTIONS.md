@@ -1,12 +1,20 @@
 # Add questions and prepare a game
 
-Your editable file is **`local/game.json`**. It stays on your computer and outside
-Git. Never put an official quiz under `examples/` or `public/`.
+[← Project README](../README.md) · [Documentation](README.md)
+
+Prepare your quiz with the interactive prompts or edit its structured JSON. Both
+question images and separate reveal images are supported. The bank stays local;
+only synthetic examples belong in this repository.
+
+This guide uses the source installation's `local/game.json` and `local/media/`.
+For an image-only installation, follow the [content export/import steps](CONTAINER.md#questions-and-images);
+the question format is identical.
 
 ## First game
 
 1. Run `./trivia setup` on Linux, or **Setup Trivia** on Windows/Mac.
-2. Open `local/game.json` in a text editor.
+2. Use the [question prompts](#add-a-question-without-editing-json), or open
+   `local/game.json` in a plain text editor.
 3. Give it a unique `id`, such as `my-event-01`, and a display `title`.
 4. Replace the example questions. Keep JSON commas and double quotes intact.
 5. Run `./trivia start` (or **Start Trivia**) to validate and start it. For manual deployments:

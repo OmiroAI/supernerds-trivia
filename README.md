@@ -1,20 +1,23 @@
 # SuperNerds Trivia
 
-A small self-hosted trivia game: one shared screen, one phone per player or team,
-and host controls protected by a PIN. Questions and event data stay on your computer.
+**One shared screen. Everyone plays on their phone.**
+
+Self-hosted trivia for live events, with a guided setup wizard, clear saved-answer
+feedback and games that survive a refresh or restart. Start with the wizard;
+you do not need to edit configuration files.
+
+[Get started](#start-with-the-setup-wizard) · [Screenshots](docs/SCREENSHOTS.md) · [Documentation](docs/README.md) · [SuperNerds](https://supernerds.club)
+
+![SuperNerds demo lobby with five fictional teams, a joining QR code and compact host controls](docs/screenshots/lobby.png)
+
+*Actual app screenshots from an isolated demo. Names, questions and recovery codes
+are demonstration data; no official event or participant records are included.*
 
 ## Start with the setup wizard
 
-The **interactive setup wizard** walks you through how players will connect,
-which port to use, and choosing or generating a six-digit host PIN. It saves your
-settings automatically. **No manual configuration-file editing is required.**
-
-Choose a private preview, same-Wi-Fi access, your domain through Cloudflare Tunnel,
-or a temporary public demo. Then start the app and invite players using its QR code.
-
 ### Linux — recommended
 
-Install **Docker Engine with the Compose plugin** and Git. Then run:
+Install **Docker Engine with the Compose plugin** and Git, then run:
 
 ```sh
 git clone https://github.com/OmiroAI/supernerds-trivia.git
@@ -23,119 +26,143 @@ cd supernerds-trivia
 ./trivia start
 ```
 
-Docker Desktop and a host Node installation are not required.
+The wizard asks how players will connect, which port to use, and whether to choose
+or generate a six-digit host PIN. It saves settings locally. Start prints the
+screen and player addresses; open `/screen` and unlock the host controls with
+that PIN. A short demo quiz is included so you can try the whole flow first.
 
-Start prints the screen and player addresses. Open `/screen`, expand **Host
-settings**, and enter the PIN shown during setup. For private preview, the default
-addresses are **http://localhost:3100/screen** and **http://localhost:3100/play**.
-The supplied quiz is a short demo, not an official event's question bank.
+| How people join | Choose in setup |
+| --- | --- |
+| Preview on this computer | Private preview |
+| Phones on the same trusted Wi-Fi | Wi-Fi / LAN |
+| Phones on mobile data, using your domain | Cloudflare Tunnel |
+| Small internet demo, without a domain | Temporary public URL |
+
+For private preview, open **http://localhost:3100/screen** and
+**http://localhost:3100/play**. `localhost` only works on that computer.
+Use LAN or a tunnel to invite phones. Node and Docker Desktop are not required
+on the Linux host.
 
 ```sh
-./trivia stop    # Keeps saved games
-./trivia start   # Resumes them
-./trivia setup   # Change settings; run start again afterwards
+./trivia stop    # Keep saved games
+./trivia start   # Resume them
+./trivia setup   # Change settings; start again to apply
 ```
 
-**[Linux deployment guide](docs/DEPLOYMENT.md)** covers installation, phone access,
-Cloudflare Tunnel and existing reverse proxies.
+[Full Linux walkthrough →](docs/DEPLOYMENT.md)
 
 ### Windows and Mac alternatives
 
-Install Docker Desktop, download and extract this repository, then double-click
-**Setup Trivia** and **Start Trivia** (`.cmd` on Windows, `.command` on Mac).
-These use the same setup wizard and local configuration.
-[Windows/Mac instructions](docs/DESKTOP.md).
+Install Docker Desktop, extract the repository ZIP, then double-click **Setup
+Trivia** and **Start Trivia**: `.cmd` on Windows, `.command` on Mac. These use the
+same wizard. [Windows/Mac walkthrough →](docs/DESKTOP.md)
 
-### Prebuilt Docker image
+### Prebuilt container
 
-The container also has a setup wizard: run it once, then start the app with the
-same persistent volume. No Git, Node installation or local build is needed.
+The image-only route also includes a setup wizard and persistent storage, with no
+Git, host Node or local build required. **The first Docker Hub publication of
+`omiroai/supernerds-trivia` is pending credentials.** Use the source setup above
+until it is published. [Container guide →](docs/CONTAINER.md)
 
-**First Docker Hub publication of `omiroai/supernerds-trivia` is pending credentials.**
-Use the Linux setup above until it is published.
-[Container wizard and deployment instructions](docs/CONTAINER.md).
+## Built for the room and the phone
 
-## Write your questions
+- **Two views:** a shared screen with integrated host controls, and a phone view
+  for each player or team. Join and rejoin by QR code.
+- **Clear voting:** tap to save, change an answer until locking, then see whether
+  it was correct and your updated total. Unrevealed answers stay on the server.
+- **Host-paced play:** configurable timers, automatic reveal at expiry, manual
+  locking, pause/resume, corrections and rankings at chosen milestones.
+- **Recovery:** persistent SQLite state, browser reconnection, recovery codes
+  and device transfer. Confirmed votes survive an app restart.
+- **Your content:** question images, answer-option images, reveal images, short
+  explanations, host notes and an optional unscored warm-up.
 
-Use the interactive question prompts to enter the question, answer choices,
-correct answer, reveal explanation, timer and points. From your source checkout:
+![A demo question on the shared screen with answer options, timer, QR code and host toolbar](docs/screenshots/question.png)
 
+| Vote saved | Answer revealed |
+| --- | --- |
+| <img src="docs/screenshots/phone-vote.png" alt="Phone showing a blue saved-answer confirmation" width="260"> | <img src="docs/screenshots/phone-result.png" alt="Phone showing a green correct answer and an updated score" width="260"> |
+
+[See the lobby, reveal and leaderboard →](docs/SCREENSHOTS.md)
+
+## Prepare your quiz
+
+The setup wizard seeds a small example quiz. Use the interactive question prompts
+to add a question, choices, correct answer, reveal explanation, timer and points:
 
 ```sh
 docker run --rm -it --user "$(id -u):$(id -g)" -v "$PWD":/app -w /app node:24-bookworm-slim node scripts/add-question.mjs
-docker compose run --rm trivia node scripts/check-quiz.mjs local/game.json
 ```
 
-The prompts save your questions to **`local/game.json`**, which stays outside Git.
-You can also edit that file directly. For example:
+For source installations, questions are saved in `local/game.json` and images go
+in `local/media/`, both outside Git. You can edit the JSON directly if you prefer.
+The container-only route stores these in its persistent volume.
 
-```json
-{
-  "prompt": "Replace this with your question",
-  "options": ["First option", "Second option", "Third option", "Fourth option"],
-  "answer": "B",
-  "revealFact": "Explain the answer in one or two sentences.",
-  "timerSeconds": 30,
-  "points": 1
-}
-```
+[Question format and images](docs/QUESTIONS.md) · [Archive a game and start the next](docs/QUESTIONS.md#next-event-preserve-the-previous-game)
 
-**[Complete question guide](docs/QUESTIONS.md)** covers images, a warm-up,
-leaderboard breaks, two-option questions, and safely starting the next event.
+## Run your event
 
-## Run the event
+1. Rehearse with the display and a phone, confirm the joining URL, and make a backup.
+2. Open `/screen`, enter the host PIN and tap **Sound** to enable audio.
+3. Let players scan the QR, register and keep their recovery codes.
+4. Start voting. The first ten seconds have music; timer expiry locks and reveals.
+5. Tap **Next** when the room is ready. Rankings appear at configured breaks.
+6. Save a final backup before resetting or activating another event.
 
-1. Run `./trivia setup`, then `./trivia start` (or the Windows/Mac launchers).
-   The QR code uses the address selected in the wizard.
-2. Open `/screen`, unlock the host controls, and tap **Sound** to enable audio.
-3. Players scan the QR code, register, and keep their recovery codes.
-4. Tap **Start**. Voting opens immediately; music plays during the first ten seconds.
-5. Timer expiry locks and reveals automatically. Tap **Next** when everyone is ready.
-6. Rankings appear at configured breaks and after the last question.
+Refreshing keeps progress. A running timer retains its deadline, so use **Pause**
+before a planned shutdown. Starting a new event archives the previous one;
+**Reset** is for clearing a rehearsal and does not create an archive.
 
-Refreshing or restarting keeps saved answers and progress. The timer keeps its
-original deadline unless paused. Host corrections recompute scores without double
-awards. A recovery code transfers the player session and revokes the old device.
+[Event-day runbook and recovery →](docs/OPERATIONS.md)
 
-## What belongs in Git?
+## Documentation
 
-| Tracked source | Local only, ignored by Git and Docker builds |
+| I want to… | Guide |
 | --- | --- |
-| App code, tests, deployment examples, sample quiz | `local/`: your questions and media |
-| Documentation and dependency lock file | `data/` / Docker volume: players, answers, consent, archives |
-| | `backups/`, `reports/`, `.env`, `.tunnel.env` |
+| Set up a Linux host, LAN or reverse proxy | [Deployment](docs/DEPLOYMENT.md) |
+| Run a prebuilt image | [Container deployment](docs/CONTAINER.md) |
+| Use Windows or Mac | [Desktop alternatives](docs/DESKTOP.md) |
+| Write questions and add images | [Question guide](docs/QUESTIONS.md) |
+| Back up, recover or operate an event | [Operations](docs/OPERATIONS.md) |
+| Understand what has actually been tested | [Test report](docs/TESTING.md) |
+| Contribute or report a vulnerability | [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) |
 
-The repository does **not** include official question banks, event photos, player
-registrations, results or production credentials. Game JSON is never served as a
-public static file. Revealed content reaches players only in the appropriate phase.
-Media under `local/media/` is publicly retrievable by URL; do not put private
-records there. PIN-protected reports use the separate `data/reports/` directory.
+## Data, privacy and scope
 
-**[Backups, restore and event-day operations](docs/OPERATIONS.md)**
+One active event, one application process, no external database or authentication
+service. Player registrations, answers, consent and game archives remain in
+SQLite on your host. Official questions, event photos, participant data, reports
+and credentials are **not part of this repository or its images**.
 
-## Development and limits
+Registration asks for email and a no-searching promise. Optional update consent
+is stored; the app does not send email. Review the wording/defaults for your own
+event. Tab-background signals may show a reminder, but never disqualify anyone
+and are not proof of cheating. Media URLs are public; private reports require
+a host session.
 
-Node **24** or newer is required for built-in SQLite. With Node installed:
+Tests exercise 200 synthetic players; registration is capped at 250. This is not
+a guarantee about a venue or mobile network. Each question reveals individually;
+batch reveals, simultaneous games and a browser-based question editor are outside
+this release. See [test coverage and limitations](docs/TESTING.md).
+
+## Development
+
+With Node **24 or newer**:
 
 ```sh
 npm ci
 npm run setup
-npm run quiz:check
 npm test
 npm start
 ```
 
-One application process, one active event. Maximum 250 registrations. Tests include
-200 players, recovery, scoring, retries and restart; this is not a guarantee about
-any particular mobile carrier or venue network. Every question reveals individually;
-the older batch-reveal round format is not part of this release.
+Use only demo content in tests. Enable the push guard with
+`git config core.hooksPath .githooks`; it checks both the staged files and reachable
+history for private artifacts. See [contributing](CONTRIBUTING.md) and
+[publication safeguards](docs/PUBLISHING.md).
 
-Registration asks for email and a no-searching promise; optional update consent is
-stored but no email is sent. Email is not a recovery credential. Review the checkbox
-wording/default in `public/client.js` and `game.mjs` for your own event.
-Tab-background signals only show a reminder; they never disqualify a player and
-are not proof of cheating. Answer response times are not currently recorded.
+---
 
-Code and included sample assets: [MIT](LICENSE). Bring your own question content
-and appropriately licensed images. No third-party event photographs or font files
-are bundled. The name does not grant permission to imply an official partnership.
+Made by [SuperNerds](https://supernerds.club). Code and included sample assets are
+[MIT licensed](LICENSE). Bring your own quiz and images you have permission to use.
+The name and branding do not imply endorsement of other events or deployments.

@@ -1,0 +1,38 @@
+# Documentation
+
+[← Project README](../README.md)
+
+Start with the setup wizard, run the included demo, then prepare your own quiz.
+Linux is the primary host; Windows and Mac use Docker Desktop as an alternative.
+
+## Choose your installation
+
+| Route | Best fit | Start here |
+| --- | --- | --- |
+| Linux + Docker Engine | A home server or event computer | [Linux setup wizard](DEPLOYMENT.md) |
+| Prebuilt container | Operators who want no checkout/build | [Container guide](CONTAINER.md); first publication pending |
+| Windows or Mac + Docker Desktop | A personal laptop | [Desktop guide](DESKTOP.md) |
+
+Choose one deployment method per installation. Source Compose, image Compose and
+plain `docker run` use different volume names by default. Keep the same volume
+and project identity when restarting or upgrading.
+
+## Prepare, play, preserve
+
+| Task | Guide |
+| --- | --- |
+| See what players and the host will see | [Screenshot tour](SCREENSHOTS.md) |
+| Add questions, timers, scoring and images | [Question guide](QUESTIONS.md) |
+| Back up, rehearse and operate the event | [Event-day runbook](OPERATIONS.md) |
+| Recover a phone, screen or server | [Recovery during play](OPERATIONS.md#recovery-during-play) |
+| Preserve one event and start the next | [New-event activation](QUESTIONS.md#next-event-preserve-the-previous-game) |
+| Check automated, browser and platform coverage | [Test report](TESTING.md) |
+
+## Maintain the project
+
+[Contributing](../CONTRIBUTING.md) · [Security](../SECURITY.md) ·
+[Keep private data out of releases](PUBLISHING.md) · [License](../LICENSE)
+
+Application settings are saved by the wizard. Question banks and media remain
+local, and SQLite is authoritative for game state. Never use a production game or
+real participant data when following development, test or screenshot instructions.

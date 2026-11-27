@@ -1,5 +1,7 @@
 # Run the prebuilt container
 
+[← Project README](../README.md) · [Documentation](README.md)
+
 **Publication status:** the image is prepared for `omiroai/supernerds-trivia`, but
 its first Docker Hub publication is pending registry credentials. The pull/run
 commands below become available after that release. Until then, use the

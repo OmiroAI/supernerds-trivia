@@ -1,5 +1,7 @@
 # Windows and Mac — alternative deployment
 
+[← Project README](../README.md) · [Documentation](README.md)
+
 The primary route is [Linux with Docker Engine](DEPLOYMENT.md). This guide is the
 alternative for people using Docker Desktop on Windows or Mac.
 

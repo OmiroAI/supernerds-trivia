@@ -142,3 +142,13 @@ body[data-view=screen][data-phase=promotion] h1{font-size:58px;margin:16px 0 24p
 }
 
 h1,h2{font-family:"Arial Narrow",Impact,Arial,sans-serif;font-weight:900;letter-spacing:-.03em}
+
+/* Keep attribution in normal flow, above the fixed host controls. */
+body{display:flex;flex-direction:column;min-height:100svh}
+main{width:100%;flex:1}
+.app-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:1500px;margin:0 auto;padding:18px 4vw;border-top:1px solid #c6c4bd;font:12px/1.5 monospace;flex-shrink:0}
+.app-footer a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--blue);font-weight:bold;text-underline-offset:4px}
+.app-footer a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.app-footer>span{color:#555}
+body[data-view=screen] .app-footer{padding-right:190px}
+@media(max-width:650px){.app-footer{padding:12px 18px;flex-wrap:wrap;gap:0 16px}.app-footer>span{font-size:11px}}
