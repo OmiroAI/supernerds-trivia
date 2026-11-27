@@ -90,3 +90,28 @@ and screen checks, wizard reconfiguration, and Stop retaining its data volume.
 The terminal run required no manual configuration edits. These checks used only
 sample questions and isolated Docker resources; production data was not touched.
 Windows/Mac native-platform limitations listed above still apply.
+
+## Prebuilt container verification — 2026-11-27
+
+**25 automated tests passed, 0 failed.** The container release rehearsal also
+passed actual image builds and runtime checks on **linux/amd64** and
+**linux/arm64 under QEMU emulation**:
+
+- Interactive setup with a persistent volume and no configuration-file editing.
+- Health and screen HTTP responses, registration and answer submission.
+- Container restart retaining the confirmed answer, paused question and host session.
+- Joining QR matching the saved public URL, and a non-root application process.
+- Fresh unmounted image containing no saved configuration, participant database,
+  local content directory, Git history or environment files.
+
+The existing environment-variable deployment also passed a separate local
+compatibility check. The first local smoke run reused an ephemeral host port
+across restart; Docker reassigned that port. The harness now reads the mapping
+again after restart, and the local and CI reruns passed.
+
+[Release rehearsal run](https://github.com/OmiroAI/supernerds-trivia/actions/runs/46028185563)
+completed successfully with **publishing disabled**. Docker Hub login, push and
+anonymous pull are **not yet verified** because registry credentials are absent.
+Native Windows/Mac checks remain separate from Linux ARM emulation. All checks
+used disposable resources and synthetic participant data; the live event was not
+restarted or modified.
