@@ -1,24 +1,20 @@
 # SuperNerds Trivia
 
 A small self-hosted trivia game: one shared screen, one phone per player or team,
-SQLite persistence, and host controls protected by a PIN. No accounts or paid
-backend. Questions and event data stay on your computer.
+and host controls protected by a PIN. Questions and event data stay on your computer.
 
-## Prebuilt Docker image
+## Start with the setup wizard
 
-The simplest distribution is **`omiroai/supernerds-trivia`**: run the container
-setup wizard once, then start the app with the same persistent volume. No Git,
-Node installation or local build is needed. Linux with Docker Engine is primary;
-Windows/Mac use the same image through Docker Desktop.
+The **interactive setup wizard** walks you through how players will connect,
+which port to use, and choosing or generating a six-digit host PIN. It saves your
+settings automatically. **No manual configuration-file editing is required.**
 
-**First Docker Hub publication is pending credentials.** The packaging and release
-workflow are ready; use the source setup below until the image is published.
-[Image-only setup, questions, backups and publishing](docs/CONTAINER.md).
+Choose a private preview, same-Wi-Fi access, your domain through Cloudflare Tunnel,
+or a temporary public demo. Then start the app and invite players using its QR code.
 
-## Linux — run from source
+### Linux — recommended
 
-Install **Docker Engine with the Compose plugin** and Git. Docker Desktop and a
-host Node installation are not required. Then:
+Install **Docker Engine with the Compose plugin** and Git. Then run:
 
 ```sh
 git clone https://github.com/OmiroAI/supernerds-trivia.git
@@ -27,10 +23,7 @@ cd supernerds-trivia
 ./trivia start
 ```
 
-The **interactive setup wizard** asks how players will connect, which port to use,
-and whether to choose a six-digit host PIN or generate one. Choose a private
-preview, same-Wi-Fi access, your domain through Cloudflare Tunnel, or a temporary
-public demo. It saves configuration locally; **you do not need to edit `.env`**.
+Docker Desktop and a host Node installation are not required.
 
 Start prints the screen and player addresses. Open `/screen`, expand **Host
 settings**, and enter the PIN shown during setup. For private preview, the default
@@ -44,8 +37,7 @@ The supplied quiz is a short demo, not an official event's question bank.
 ```
 
 **[Linux deployment guide](docs/DEPLOYMENT.md)** covers installation, phone access,
-Cloudflare Tunnel and existing reverse proxies. Questions remain in
-`local/game.json`; participants and progress remain in SQLite.
+Cloudflare Tunnel and existing reverse proxies.
 
 ### Windows and Mac alternatives
 
@@ -54,17 +46,28 @@ Install Docker Desktop, download and extract this repository, then double-click
 These use the same setup wizard and local configuration.
 [Windows/Mac instructions](docs/DESKTOP.md).
 
+### Prebuilt Docker image
+
+The container also has a setup wizard: run it once, then start the app with the
+same persistent volume. No Git, Node installation or local build is needed.
+
+**First Docker Hub publication of `omiroai/supernerds-trivia` is pending credentials.**
+Use the Linux setup above until it is published.
+[Container wizard and deployment instructions](docs/CONTAINER.md).
+
 ## Write your questions
 
-Edit **`local/game.json`** in a text editor. This file is ignored by Git and is
-mounted into Docker read-only. You can also add a question interactively:
+Use the interactive question prompts to enter the question, answer choices,
+correct answer, reveal explanation, timer and points. From your source checkout:
+
 
 ```sh
 docker run --rm -it --user "$(id -u):$(id -g)" -v "$PWD":/app -w /app node:24-bookworm-slim node scripts/add-question.mjs
 docker compose run --rm trivia node scripts/check-quiz.mjs local/game.json
 ```
 
-An individual question looks like this:
+The prompts save your questions to **`local/game.json`**, which stays outside Git.
+You can also edit that file directly. For example:
 
 ```json
 {
