@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+if command -v node >/dev/null 2>&1; then
+  node scripts/check-public-tree.mjs
+else
+  git ls-files --stage -z | docker run --rm -i -v "$PWD":/app:ro -w /app node:24-bookworm-slim node scripts/check-public-tree.mjs --stdin
+fi

@@ -1,0 +1,4 @@
+# Trusted local network only; no domain or TLS certificate required.
+http://:80 {
+    reverse_proxy trivia:3100
+}

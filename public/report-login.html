@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>SuperNerds · Private event report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f1ea;color:#0a0a0a;font:18px/1.5 Arial,sans-serif;min-height:100svh;display:grid;place-items:center;padding:24px}main{width:min(100%,520px);background:white;border:3px solid;box-shadow:8px 8px #0a0a0a;padding:clamp(24px,6vw,42px)}img{max-width:100%;height:40px;object-fit:contain;object-position:left}p.label{font:14px monospace;letter-spacing:1px;color:#1e40ff;margin-top:30px}h1{font-size:36px;line-height:1.1;margin:16px 0}label{display:block;font-weight:bold;margin-top:24px}input,button{font:inherit;width:100%;min-height:52px;border:2px solid #0a0a0a;padding:12px;margin-top:8px}input{font:26px monospace;letter-spacing:5px}button{background:#1e40ff;color:white;font-weight:bold;cursor:pointer;margin-top:16px}button:disabled{opacity:.65;cursor:wait}input:focus-visible,button:focus-visible{outline:3px solid #1e40ff;outline-offset:3px}#status{min-height:27px;color:#a11}small{display:block;margin-top:20px;color:#555;font-size:15px}
+</style>
+<main><img src="/images/supernerds-wordmark.svg" alt="SuperNerds" width="196" height="40"><p class="label">PRIVATE EVENT ANALYSIS</p><h1>Your private event report</h1><p>Results, question difficulty and player review signals.</p><form id="login"><label for="pin">Host PIN</label><input id="pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="off" required autofocus><button id="submit">Open report</button><p id="status" role="status" aria-live="polite"></p></form><small>Use the same six-digit host PIN as the shared screen. Participant details are visible only after unlocking.</small></main>
+<script>
+document.querySelector('#login').addEventListener('submit',async event=>{
+ event.preventDefault();const button=document.querySelector('#submit'),status=document.querySelector('#status');button.disabled=true;status.textContent='Opening…';
+ try{
+  const response=await fetch('/api/host',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:document.querySelector('#pin').value,report:true})});
+  const result=await response.json();if(!response.ok)throw Error(result.error||'Unable to unlock report');
+  document.querySelector('#pin').value='';location.reload();
+ }catch(error){status.textContent=error.message;button.disabled=false}
+});
+</script></html>

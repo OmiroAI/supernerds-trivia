@@ -1,0 +1,4 @@
+# Replace quiz.example.com with your domain; copy to local/Caddyfile.
+quiz.example.com {
+    reverse_proxy trivia:3100
+}

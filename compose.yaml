@@ -1,0 +1,22 @@
+services:
+  trivia:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${PORT:-3100}:3100"
+    environment:
+      HOST_PIN: ${HOST_PIN:?Run setup and set HOST_PIN in .env}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3100}
+      QUIZ_PATH: /app/local/game.json
+      APP_UID: ${APP_UID:-1000}
+      APP_GID: ${APP_GID:-1000}
+    volumes:
+      - trivia-data:/app/data
+      - ${LOCAL_CONTENT_DIR:-./local}:/app/local:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3100/health').then(r=>{if(!r.ok)process.exit(1)})"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  trivia-data:

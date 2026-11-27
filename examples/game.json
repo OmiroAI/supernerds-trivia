@@ -1,0 +1,14 @@
+{
+  "id": "example-game",
+  "title": "YOUR TRIVIA NIGHT",
+  "defaultTimerSeconds": 30,
+  "leaderboardAfter": [2],
+  "questions": [
+    {"title":"Warm-up","warmup":true,"prompt":"Practice voting: choose Blue.","options":["Red","Blue","Green","Yellow"],"answer":"B","revealFact":"Your vote is saved as soon as you tap an option. You can change it until answers lock.","points":0},
+    {"title":"Example one","prompt":"Replace this prompt with your first question. For this demo, choose A.","options":["Example answer A","Example answer B","Example answer C","Example answer D"],"answer":"A","revealFact":"Replace this with a short explanation of the correct answer."},
+    {"title":"Example two","prompt":"This demo answer is B. Which option will you choose?","options":["Example answer A","Example answer B","Example answer C","Example answer D"],"answer":"B","revealFact":"The leaderboard appears after this question."},
+    {"title":"Example three","prompt":"This demo answer is C. Which option will you choose?","options":["Example answer A","Example answer B","Example answer C","Example answer D"],"answer":"C","revealFact":"Use host notes and source links for your own research; they stay off player screens."},
+    {"title":"Example four","prompt":"This demo answer is D. Which option will you choose?","options":["Example answer A","Example answer B","Example answer C","Example answer D"],"answer":"D","revealFact":"You can give a question a different timer.","timerSeconds":45},
+    {"title":"Final example","prompt":"Final demo: choose A.","options":["Example answer A","Example answer B","Example answer C","Example answer D"],"answer":"A","revealFact":"Next shows the final rankings. Tied scores share a rank."}
+  ]
+}
