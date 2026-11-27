@@ -6,8 +6,8 @@ If you know Kahoot, the format will feel familiar: a shared question screen,
 answers on phones, then reveals and rankings. SuperNerds Trivia runs on your own
 host, with local game data and host controls built into the screen view.
 
-Start with the setup wizard, run the included demo, then prepare your own quiz.
-Linux is the primary host; Windows and Mac use Docker Desktop as an alternative.
+Choose a deployment route and install its prerequisites first. Linux is the
+primary host; Windows and Mac use Docker Desktop as an alternative.
 
 ## Choose your installation
 
@@ -20,6 +20,12 @@ Linux is the primary host; Windows and Mac use Docker Desktop as an alternative.
 Choose one deployment method per installation. Source Compose, image Compose and
 plain `docker run` use different volume names by default. Keep the same volume
 and project identity when restarting or upgrading.
+
+## Then run the setup wizard
+
+Once Docker is running and the app is available, follow your deployment guide's
+wizard instructions. Configure access and the host PIN, start the app, and try
+the included demo before preparing your own quiz.
 
 ## Prepare, play, preserve
 

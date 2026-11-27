@@ -7,33 +7,62 @@ screen, players answer on their phones, and the room sees the reveals and rankin
 The host runs everything from the screen view, while your questions and game data
 stay on your own computer.
 
-Start with the guided setup wizard—no configuration-file editing required. Players
-get clear saved-answer feedback, and games survive a refresh or restart.
+Players get clear saved-answer feedback, and games survive a refresh or restart.
 
-[Get started](#start-with-the-setup-wizard) · [Screenshots](docs/SCREENSHOTS.md) · [Documentation](docs/README.md) · [SuperNerds](https://supernerds.club)
+[Get started](#deployment-and-installation) · [Screenshots](docs/SCREENSHOTS.md) · [Documentation](docs/README.md) · [SuperNerds](https://supernerds.club)
 
 ![SuperNerds demo lobby with five fictional teams, a joining QR code and compact host controls](docs/screenshots/lobby.png)
 
 *Actual app screenshots from an isolated demo. Names, questions and recovery codes
 are demonstration data; no official event or participant records are included.*
 
-## Start with the setup wizard
+## Deployment and installation
+
+Choose where you will run the app and install its prerequisites first.
 
 ### Linux — recommended
 
-Install **Docker Engine with the Compose plugin** and Git, then run:
+Install **Docker Engine with the Compose plugin** and Git, then download the app:
 
 ```sh
 git clone https://github.com/OmiroAI/supernerds-trivia.git
 cd supernerds-trivia
+```
+
+Make sure Docker is running and `docker compose version` works. Node and Docker
+Desktop are not required on the Linux host. [Full Linux walkthrough →](docs/DEPLOYMENT.md)
+
+### Windows and Mac alternatives
+
+Install and start **Docker Desktop**, download the repository ZIP, and extract it
+into a folder you will keep. Windows should use Linux containers.
+[Windows/Mac walkthrough →](docs/DESKTOP.md)
+
+### Prebuilt container
+
+The image-only route needs Docker but no Git, host Node or local build.
+**The first Docker Hub publication of `omiroai/supernerds-trivia` is pending
+credentials.** Use the source installation above until it is published.
+[Container deployment guide →](docs/CONTAINER.md)
+
+## Start with the setup wizard
+
+Once Docker is running and the app is downloaded, configure it and start the
+server. From the app folder on Linux:
+
+```sh
 ./trivia setup
 ./trivia start
 ```
 
+On Windows or Mac, double-click **Setup Trivia**, then **Start Trivia** (`.cmd` on
+Windows, `.command` on Mac). For the image-only route, use the setup/run commands
+in the [container guide](docs/CONTAINER.md#two-commands-setup-then-start).
+
 The wizard asks how players will connect, which port to use, and whether to choose
-or generate a six-digit host PIN. It saves settings locally. Start prints the
-screen and player addresses; open `/screen` and unlock the host controls with
-that PIN. A short demo quiz is included so you can try the whole flow first.
+or generate a six-digit host PIN. It saves settings locally—**no manual
+configuration-file editing required**. A short demo quiz is included so you can
+try the whole flow first.
 
 | How people join | Choose in setup |
 | --- | --- |
@@ -42,31 +71,16 @@ that PIN. A short demo quiz is included so you can try the whole flow first.
 | Phones on mobile data, using your domain | Cloudflare Tunnel |
 | Small internet demo, without a domain | Temporary public URL |
 
-For private preview, open **http://localhost:3100/screen** and
-**http://localhost:3100/play**. `localhost` only works on that computer.
-Use LAN or a tunnel to invite phones. Node and Docker Desktop are not required
-on the Linux host.
+Start prints the screen and player addresses. Open `/screen` and unlock the host
+controls with the PIN. For private preview, use **http://localhost:3100/screen**
+and **http://localhost:3100/play**. `localhost` only works on that computer;
+choose LAN or a tunnel to invite phones.
 
 ```sh
 ./trivia stop    # Keep saved games
 ./trivia start   # Resume them
 ./trivia setup   # Change settings; start again to apply
 ```
-
-[Full Linux walkthrough →](docs/DEPLOYMENT.md)
-
-### Windows and Mac alternatives
-
-Install Docker Desktop, extract the repository ZIP, then double-click **Setup
-Trivia** and **Start Trivia**: `.cmd` on Windows, `.command` on Mac. These use the
-same wizard. [Windows/Mac walkthrough →](docs/DESKTOP.md)
-
-### Prebuilt container
-
-The image-only route also includes a setup wizard and persistent storage, with no
-Git, host Node or local build required. **The first Docker Hub publication of
-`omiroai/supernerds-trivia` is pending credentials.** Use the source setup above
-until it is published. [Container guide →](docs/CONTAINER.md)
 
 ## Built for the room and the phone
 
