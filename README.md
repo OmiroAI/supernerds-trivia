@@ -4,7 +4,18 @@ A small self-hosted trivia game: one shared screen, one phone per player or team
 SQLite persistence, and host controls protected by a PIN. No accounts or paid
 backend. Questions and event data stay on your computer.
 
-## Linux — recommended deployment
+## Prebuilt Docker image
+
+The simplest distribution is **`omiroai/supernerds-trivia`**: run the container
+setup wizard once, then start the app with the same persistent volume. No Git,
+Node installation or local build is needed. Linux with Docker Engine is primary;
+Windows/Mac use the same image through Docker Desktop.
+
+**First Docker Hub publication is pending credentials.** The packaging and release
+workflow are ready; use the source setup below until the image is published.
+[Image-only setup, questions, backups and publishing](docs/CONTAINER.md).
+
+## Linux — run from source
 
 Install **Docker Engine with the Compose plugin** and Git. Docker Desktop and a
 host Node installation are not required. Then:
