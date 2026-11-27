@@ -21,8 +21,9 @@ git diff --cached --stat
 git diff --cached
 ```
 
-The CI check rejects known private directories, databases, CSVs, archives, symlinks
-and unapproved image files. It cannot identify arbitrary personal data pasted into
+The push guard and CI check reject known private directories, databases, CSVs,
+archives, symlinks, non-example JSON banks and unapproved image/font files. They
+check the index and reachable history, so merging old private commits is blocked. It cannot identify arbitrary personal data pasted into
 an otherwise ordinary source file. Review every change.
 
 Deleting a tracked file does not delete earlier commits containing it. If a
@@ -32,3 +33,5 @@ then create clean history. Hosted providers may retain old commits, pull-request
 refs, caches or artifacts after a force-push; arrange their removal before public
 release, or recreate the repository after preserving everything that matters.
 Keep the repository private while that work is pending. Rotate any exposed secrets.
+
+Provider guidance: [removing sensitive data from GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).

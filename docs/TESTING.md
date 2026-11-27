@@ -12,7 +12,7 @@ The Node tests use temporary SQLite databases and example content. They cover
 validation, registration, duplicate names, privacy, answer changes, locking,
 automatic reveal, scoring/ties, manual corrections, pause, idempotent commands,
 recovery, restart, 200 synthetic players, new-event archival and private reports.
-`check:public` examines the Git index; stage your intended changes before running
+`check:public` examines the Git index and reachable history; stage changes before running
 it. Review diffs too: an ignore list cannot recognize every possible secret.
 
 ## Full browser rehearsal
