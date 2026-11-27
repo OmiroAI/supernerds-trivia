@@ -48,3 +48,34 @@ Compose configuration validation and the complete screen/five-phone browser run.
 The browser run used a plain-HTTP container IP to exercise LAN operation. This is
 separate from real network testing: check actual display, phones and connectivity
 before the event. No claim is made about untested carriers or venue networks.
+
+## Desktop launcher verification — 2026-11-27
+
+These checks used synthetic demo questions in two separate temporary folders with
+spaces in their names, unique Compose projects and separate SQLite volumes.
+Production containers, credentials and official event data were not used.
+
+| Check | Result |
+| --- | --- |
+| Automated suite, including seven desktop configuration tests | **19 passed, 0 failed** |
+| Bash syntax and PowerShell parser | Passed |
+| Bash Start builds, validates questions and starts a real container | Passed |
+| Stop then Start retains player, saved answer, paused timer and host session | Passed |
+| Change local mode to LAN; Caddy serves HTTP and upgrades `/ws` | Passed |
+| PowerShell Start with real Docker engine, run inside PowerShell 7.4 on Linux | Passed |
+| PowerShell temporary-demo setup finds a public URL and recreates the app with it | Passed |
+| Temporary public HTTPS health/player page and WebSocket upgrade | Passed |
+| Joining QR matches the generated public `/play` URL | Passed |
+| Named-tunnel settings validation, token separation and reuse | Passed in automated tests; no new named tunnel provisioned |
+| Native Windows PowerShell 5.1, double-click launch, firewall and file sharing | **Not yet tested on Windows** |
+| Native macOS double-click launch, file sharing, Intel/Apple silicon execution | **Not yet tested on Mac** |
+
+The pinned cloudflared image advertises both Linux amd64 and arm64. That check is
+not a substitute for running Docker Desktop on Apple silicon. LAN proxy checks
+bound the test port to loopback; physical phones, Wi-Fi isolation and OS firewall
+prompts were not exercised. The temporary public tunnel used only sample content
+and was stopped after verification. No load/capacity claim is made for Quick Tunnels.
+
+Before recommending a particular laptop for an event, complete this short native
+check on it: extract ZIP, run Setup and Start, join from a phone, submit a vote,
+pause, Stop, Start and confirm the vote remains. Check the QR after changing modes.

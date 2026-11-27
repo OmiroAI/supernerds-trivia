@@ -1,0 +1,16 @@
+services:
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "${LAN_BIND_ADDRESS:-0.0.0.0}:${LAN_PORT:-8080}:80"
+    volumes:
+      - ./deploy/Caddyfile.lan:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      trivia:
+        condition: service_healthy
+volumes:
+  caddy-data:
+  caddy-config:

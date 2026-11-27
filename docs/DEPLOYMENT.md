@@ -1,6 +1,10 @@
 # Deploy on your own computer
 
-Start with the README's Docker setup. The app listens on container port **3100**.
+For **Windows and Mac**, start with the [desktop setup guide](DESKTOP.md). Its
+Setup/Start/Stop launchers handle the Compose commands and joining URL for you.
+This page covers manual deployments and existing reverse proxies.
+
+Start with the README's manual Docker setup. The app listens on container port **3100**.
 Open `/screen` on the shared display and `/play` on phones. `/health` should return
 `{"ok":true}`. Keep the computer awake and disable automatic sleep for the event.
 

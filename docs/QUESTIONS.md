@@ -5,11 +5,11 @@ Git. Never put an official quiz under `examples/` or `public/`.
 
 ## First game
 
-1. Run the setup command from the README.
+1. Run **Setup Trivia** on Windows/Mac, or the manual setup command from the README.
 2. Open `local/game.json` in a text editor.
 3. Give it a unique `id`, such as `my-event-01`, and a display `title`.
 4. Replace the example questions. Keep JSON commas and double quotes intact.
-5. Validate it, then start or restart the application:
+5. Run **Start Trivia** to validate and start it. For manual deployments:
 
 ```sh
 docker compose run --rm trivia node scripts/check-quiz.mjs local/game.json
@@ -87,6 +87,13 @@ With Node 24 installed, run `npm run quiz:add`. Without Node, use:
 docker run --rm -it --user "$(id -u):$(id -g)" -v "$PWD":/app -w /app node:24-bookworm-slim node scripts/add-question.mjs
 ```
 
+On **Windows**, open PowerShell in the extracted app folder and use this version
+(the command above is for macOS/Linux):
+
+```powershell
+docker run --rm -it --user 1000:1000 -v "${PWD}:/app" -w /app node:24-bookworm-slim node scripts/add-question.mjs
+```
+
 Answer the prompts for the question, four choices, correct letter, explanation,
 time and points. The tool appends the question and saves the previous file as
 `local/game.json.bak`. Validation runs before the file is written.
@@ -129,7 +136,17 @@ The image is optional. Omit the entire object to go directly to final rankings.
 
 1. Make a backup using the operations guide.
 2. Edit `local/game.json`, giving the next event a **new, unique `id`**.
-3. Validate, stop the server, activate, and restart:
+3. For a **desktop installation**, run **Stop Trivia**, then open PowerShell
+   (Windows) or Terminal (Mac) in the app folder and run:
+
+```sh
+docker compose run --rm --no-deps trivia node scripts/activate-game.mjs local/game.json --server-stopped
+```
+
+Then run **Start Trivia** to restore your chosen proxy/tunnel too. The activation
+command validates the new questions before changing the database.
+
+For **manual deployments**, validate, stop the server, activate, and restart:
 
 ```sh
 docker compose run --rm trivia node scripts/check-quiz.mjs local/game.json

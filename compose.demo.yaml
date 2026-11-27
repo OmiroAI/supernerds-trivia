@@ -1,0 +1,8 @@
+services:
+  quick-tunnel:
+    image: cloudflare/cloudflared@sha256:1b1d34d0a9c0bfca9de72db8460d328db3f19edd2b96169114e3e893a97bbe53
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --url http://trivia:3100
+    depends_on:
+      trivia:
+        condition: service_healthy

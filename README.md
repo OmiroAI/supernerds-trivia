@@ -6,9 +6,15 @@ backend. Questions and event data stay on your computer.
 
 ## Start on your computer
 
-Install **Docker Desktop** (macOS/Windows) or **Docker Engine with Compose** (Linux),
-and Git. The terminal commands below are for Linux/macOS; Windows can use WSL2
-with Docker Desktop integration enabled. You do not need to install Node.
+**Windows and Mac:** install Docker Desktop, download and extract this repository,
+then double-click **Setup Trivia** and **Start Trivia** (`.cmd` on Windows,
+`.command` on Mac). No Git, Node installation or Ubuntu terminal is required.
+
+**[Windows/Mac step-by-step guide](docs/DESKTOP.md)** covers same-Wi-Fi access,
+a domain through Cloudflare Tunnel, and a temporary public demo without a domain.
+**Stop Trivia** keeps saved games; Start resumes them.
+
+**Linux or manual terminal setup:** install Docker Engine with Compose and Git:
 
 ```sh
 git clone https://github.com/OmiroAI/supernerds-trivia.git
@@ -53,8 +59,9 @@ leaderboard breaks, two-option questions, and safely starting the next event.
 
 ## Run the event
 
-1. Set `PUBLIC_URL` in `.env` to the address phones will use, then run
-   `docker compose up -d`. The QR code points there.
+1. Use **Setup Trivia** to choose how phones connect, then **Start Trivia**.
+   For manual installations, set `PUBLIC_URL` and use the appropriate Compose
+   files from the deployment guide. The QR code points to that address.
 2. Open `/screen`, unlock the host controls, and tap **Sound** to enable audio.
 3. Players scan the QR code, register, and keep their recovery codes.
 4. Tap **Start**. Voting opens immediately; music plays during the first ten seconds.
