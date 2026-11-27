@@ -31,7 +31,7 @@ the included demo before preparing your own quiz.
 
 | Task | Guide |
 | --- | --- |
-| See what players and the host will see | [Screenshot tour](SCREENSHOTS.md) |
+| See what players and the host will see | [Game walkthrough](SCREENSHOTS.md) |
 | Add questions, timers, scoring and images | [Question guide](QUESTIONS.md) |
 | Back up, rehearse and operate the event | [Event-day runbook](OPERATIONS.md) |
 | Recover a phone, screen or server | [Recovery during play](OPERATIONS.md#recovery-during-play) |

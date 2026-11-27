@@ -9,12 +9,11 @@ stay on your own computer.
 
 Players get clear saved-answer feedback, and games survive a refresh or restart.
 
-[Get started](#deployment-and-installation) · [Screenshots](docs/SCREENSHOTS.md) · [Documentation](docs/README.md) · [SuperNerds](https://supernerds.club)
+[Get started](#deployment-and-installation) · [How to play](docs/SCREENSHOTS.md) · [Documentation](docs/README.md) · [SuperNerds](https://supernerds.club)
 
-![SuperNerds demo lobby with five fictional teams, a joining QR code and compact host controls](docs/screenshots/lobby.png)
+![Shared screen asking which planet takes longer to spin once than to orbit the Sun, with four choices, a timer and host controls](docs/screenshots/question.png)
 
-*Actual app screenshots from an isolated demo. Names, questions and recovery codes
-are demonstration data; no official event or participant records are included.*
+*A public sample question in an isolated demo. [See the complete game walkthrough →](docs/SCREENSHOTS.md)*
 
 ## Deployment and installation
 
@@ -95,13 +94,7 @@ choose LAN or a tunnel to invite phones.
 - **Your content:** question images, answer-option images, reveal images, short
   explanations, host notes and an optional unscored warm-up.
 
-![A demo question on the shared screen with answer options, timer, QR code and host toolbar](docs/screenshots/question.png)
-
-| Vote saved | Answer revealed |
-| --- | --- |
-| <img src="docs/screenshots/phone-vote.png" alt="Phone showing a blue saved-answer confirmation" width="260"> | <img src="docs/screenshots/phone-result.png" alt="Phone showing a green correct answer and an updated score" width="260"> |
-
-[See the lobby, reveal and leaderboard →](docs/SCREENSHOTS.md)
+[How the game works: joining, voting, reveals and rankings →](docs/SCREENSHOTS.md)
 
 ## Prepare your quiz
 
