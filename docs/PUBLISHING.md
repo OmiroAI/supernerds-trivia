@@ -43,7 +43,7 @@ Provider guidance: [removing sensitive data from GitHub](https://docs.github.com
 ## Container distribution
 
 The [container release guide](CONTAINER.md#maintainers-build-and-publish) covers
-Docker Hub credentials, versioning and the manual release workflow. Only current
+Docker Hub credentials, automatic publishing from `main`, version tags and manual releases. Only current
 whitelisted runtime files go into the image; no Git history, private databases or
 official quiz content. Publishing a clean image does not change source-repository
 visibility or resolve historical GitHub data retention.

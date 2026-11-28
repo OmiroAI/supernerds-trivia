@@ -196,13 +196,21 @@ registration only:
 TRIVIA_TEST_IMAGE=supernerds-trivia:local node scripts/smoke-image.mjs
 ```
 
+Pull requests build and test both architectures without publishing or accessing
+registry credentials. Pushes to `main` automatically publish `latest` and
+`sha-<full-commit>` after those checks pass. Pushing a `vX.Y.Z` tag also publishes
+that version. Publishing does not restart any installed app.
+
 For Docker Hub publishing:
 
 1. Create `kubja/supernerds-trivia` in Docker Hub with public visibility.
 2. In this GitHub repository's **Settings → Secrets and variables → Actions**,
    add `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`. The account/token needs push
-   access to that Docker Hub repository. Never commit or paste the token in chat.
-3. Open **Actions → Container release → Run workflow** on `main`. Choose a new
+   access to that Docker Hub repository. Create a token in Docker Home → Account
+   settings → Personal access tokens with Read & Write repository permission.
+   A local `docker login` does not supply credentials to GitHub Actions.
+   Never commit or paste the token in chat.
+3. Open **Actions → Container CI and release → Run workflow** on `main`. Choose a new
    version such as `v1.0.0`. Leave Publish unchecked for a build/test rehearsal,
    or check it to publish after the checks pass.
 4. The workflow tests the app and source privacy guard, builds and runs the image
