@@ -1,5 +1,5 @@
 #!/bin/bash
-cd "$(dirname "$0")" || exit 1
+cd "$(dirname "$0")/../.." || exit 1
 bash scripts/desktop.sh stop
 result=$?
 printf "\nPress Return to close this window..."

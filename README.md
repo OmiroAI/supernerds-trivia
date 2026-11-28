@@ -57,8 +57,8 @@ server. From the app folder on Linux:
 ```
 
 On Windows or Mac, double-click **Setup Trivia**, then **Start Trivia** (`.cmd` on
-Windows, `.command` on Mac). The Windows files are in **`launchers/windows/`**;
-the Mac files are in the app folder. For the image-only route, use the setup/run commands
+Windows, `.command` on Mac). Open **`launchers/windows/`** or
+**`launchers/macos/`** inside the app folder. For the image-only route, use the setup/run commands
 in the [container guide](docs/CONTAINER.md#two-commands-setup-then-start).
 
 The wizard asks how players will connect, which port to use, and whether to choose
