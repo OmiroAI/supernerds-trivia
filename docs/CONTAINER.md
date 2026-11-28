@@ -11,6 +11,20 @@ Linux with Docker Engine is the primary host. Windows and Mac can use the same
 image through Docker Desktop with Linux containers. No Node installation, source
 checkout or compilation is needed when using the published image.
 
+## Does an image need to be published?
+
+| Route | What happens | App image publication needed? |
+| --- | --- | --- |
+| `./trivia start` or Windows/Mac Start launcher | Builds this checkout locally with Docker | **No** |
+| `docker compose -f compose.yaml up -d --build` | Builds this checkout locally with Docker | **No** |
+| `docker run … omiroai/supernerds-trivia:latest` | Pulls our prebuilt image from Docker Hub | **Yes** |
+| `docker compose -f compose.image.yaml up -d` | Uses our prebuilt image; no source build | **Yes**, unless you supply a local image via `TRIVIA_IMAGE` |
+
+Source builds download public base images such as Node, but do not need our app
+image to be published. Image-only users do not build or push anything; the
+maintainer publishes the tested app image once per release. The commands support
+that route already, while the first registry publication is still pending.
+
 ## Two commands: setup, then start
 
 Run the wizard once. Docker creates the named volume if it does not exist:

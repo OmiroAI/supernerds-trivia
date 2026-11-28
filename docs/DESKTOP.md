@@ -30,6 +30,10 @@ files from inside the ZIP. Avoid cloud-synced folders for an active installation
 
 ## 3. Run Setup, then Start
 
+On **Windows**, open **`launchers/windows/`** inside the extracted app folder.
+On **Mac**, the `.command` files are in the app folder itself. Keep these launchers
+inside the extracted repository; their paths locate the shared scripts and Compose files.
+
 | Action | Windows: double-click | Mac: double-click |
 | --- | --- | --- |
 | Choose how people connect | `Setup Trivia.cmd` | `Setup Trivia.command` |

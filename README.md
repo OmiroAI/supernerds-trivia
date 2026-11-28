@@ -41,7 +41,9 @@ into a folder you will keep. Windows should use Linux containers.
 
 The image-only route needs Docker but no Git, host Node or local build.
 **The first Docker Hub publication of `omiroai/supernerds-trivia` is pending
-credentials.** Use the source installation above until it is published.
+credentials.** The source installation above builds the app locally and needs
+no published SuperNerds image. The image-only commands pull a prebuilt image and
+require that image to be published first.
 [Container deployment guide →](docs/CONTAINER.md)
 
 ## Start with the setup wizard
@@ -55,7 +57,8 @@ server. From the app folder on Linux:
 ```
 
 On Windows or Mac, double-click **Setup Trivia**, then **Start Trivia** (`.cmd` on
-Windows, `.command` on Mac). For the image-only route, use the setup/run commands
+Windows, `.command` on Mac). The Windows files are in **`launchers/windows/`**;
+the Mac files are in the app folder. For the image-only route, use the setup/run commands
 in the [container guide](docs/CONTAINER.md#two-commands-setup-then-start).
 
 The wizard asks how players will connect, which port to use, and whether to choose
