@@ -14,7 +14,7 @@ primary host; Windows and Mac use Docker Desktop as an alternative.
 | Route | Best fit | Start here |
 | --- | --- | --- |
 | Linux + Docker Engine | A home server or event computer | [Linux setup wizard](DEPLOYMENT.md) |
-| Prebuilt container | Operators who want no checkout/build | [Container guide](CONTAINER.md); first publication pending |
+| Prebuilt container | Operators who want no checkout/build | [Container guide](CONTAINER.md); public AMD64/ARM64 image |
 | Windows or Mac + Docker Desktop | A personal laptop | [Desktop guide](DESKTOP.md) |
 
 Choose one deployment method per installation. Source Compose, image Compose and

@@ -3,8 +3,8 @@
 [← Project README](../README.md) · [Documentation](README.md)
 
 For a prebuilt image without a source checkout, see the [container guide](CONTAINER.md).
-Its first Docker Hub publication is pending credentials. This page covers the
-source-based wizard and existing infrastructure.
+The public image supports Linux AMD64 and ARM64. This page covers the source-based
+wizard and existing infrastructure.
 
 Linux with **Docker Engine and the Compose plugin** is the primary deployment
 route. A terminal or SSH session is enough; no desktop environment or host Node

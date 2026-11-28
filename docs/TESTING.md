@@ -7,7 +7,8 @@ Never point a test or screenshot script at the live event.
 
 ## Current verification
 
-Last verified: **27 November 2026**.
+Browser and launcher checks: **27 November 2026**. Automated suite and container
+release checks repeated **28 November 2026**.
 
 | Check | Result |
 | --- | --- |
@@ -22,7 +23,7 @@ Last verified: **27 November 2026**.
 | LAN Caddy HTTP/WebSocket proxy and temporary public tunnel | Passed in isolated checks |
 | PowerShell launcher with a real Docker engine | Passed in PowerShell 7.4 on Linux |
 | Native Windows/macOS launching, firewall prompts and file sharing | Not yet tested on those operating systems |
-| Docker Hub push and anonymous pull | Pending registry credentials |
+| Docker Hub push and anonymous pull | Passed for `v1.0.0`; AMD64 and ARM64 manifest verified |
 
 The automated suite covers registration and consent, duplicate names, voting and
 answer changes, locking/automatic reveal, scoring/ties, corrections, pause,

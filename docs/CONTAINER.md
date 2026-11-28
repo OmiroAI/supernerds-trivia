@@ -2,10 +2,9 @@
 
 [← Project README](../README.md) · [Documentation](README.md)
 
-**Publication status:** the image is prepared for `kubja/supernerds-trivia`, but
-its first Docker Hub publication is pending registry credentials. The pull/run
-commands below become available after that release. Until then, use the
-[Linux source setup](DEPLOYMENT.md), or build the image locally for testing.
+**Available on Docker Hub:** [`kubja/supernerds-trivia`](https://hub.docker.com/r/kubja/supernerds-trivia),
+with Linux AMD64 and ARM64 images. The first versioned release is `v1.0.0`;
+`latest` follows tested builds from `main`. Anonymous pulls are supported.
 
 Linux with Docker Engine is the primary host. Windows and Mac can use the same
 image through Docker Desktop with Linux containers. No Node installation, source
@@ -23,7 +22,7 @@ checkout or compilation is needed when using the published image.
 Source builds download public base images such as Node, but do not need our app
 image to be published. Image-only users do not build or push anything; the
 maintainer publishes the tested app image once per release. The commands support
-that route already, while the first registry publication is still pending.
+that route using the public Docker Hub image.
 
 ## Two commands: setup, then start
 
@@ -188,9 +187,8 @@ To build locally:
 docker build -t supernerds-trivia:local .
 ```
 
-Use `supernerds-trivia:local` in the setup/run commands while the first public
-release is pending. The image test uses a disposable named volume and synthetic
-registration only:
+Use `supernerds-trivia:local` in the setup/run commands to test local changes.
+The image test uses a disposable named volume and synthetic registration only:
 
 ```sh
 TRIVIA_TEST_IMAGE=supernerds-trivia:local node scripts/smoke-image.mjs
@@ -217,7 +215,7 @@ For Docker Hub publishing:
    for `linux/amd64` and `linux/arm64` (ARM under emulation), then publishes that
    version and `latest`. Native macOS/Windows checks are still separate.
 5. Verify an anonymous `docker pull`, run the published-image smoke test, and
-   update the publication status in this guide and README.
+   record the verification in `docs/TESTING.md`.
 
 The source repository can remain private while a clean image is public. Keep its
 visibility unchanged until any historical participant-data cleanup is complete.

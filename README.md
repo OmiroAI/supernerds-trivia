@@ -40,10 +40,10 @@ into a folder you will keep. Windows should use Linux containers.
 ### Prebuilt container
 
 The image-only route needs Docker but no Git, host Node or local build.
-**The first Docker Hub publication of `kubja/supernerds-trivia` is pending
-credentials.** The source installation above builds the app locally and needs
-no published SuperNerds image. The image-only commands pull a prebuilt image and
-require that image to be published first.
+Pull **[`kubja/supernerds-trivia`](https://hub.docker.com/r/kubja/supernerds-trivia)**
+for Linux AMD64 or ARM64, including Docker Desktop on Windows and Mac.
+Use `v1.0.0` for the first versioned release or `latest` for the newest tested
+build from `main`. The source installation above remains available for local builds.
 [Container deployment guide →](docs/CONTAINER.md)
 
 ## Start with the setup wizard

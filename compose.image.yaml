@@ -1,5 +1,5 @@
 # Prebuilt distribution: no source checkout/build required.
-# Until the first Docker Hub release, use a locally built TRIVIA_IMAGE for testing.
+# Set TRIVIA_IMAGE to a version tag or digest to pin an event installation.
 services:
   trivia:
     image: ${TRIVIA_IMAGE:-kubja/supernerds-trivia:latest}
