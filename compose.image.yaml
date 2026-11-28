@@ -2,7 +2,7 @@
 # Until the first Docker Hub release, use a locally built TRIVIA_IMAGE for testing.
 services:
   trivia:
-    image: ${TRIVIA_IMAGE:-omiroai/supernerds-trivia:latest}
+    image: ${TRIVIA_IMAGE:-kubja/supernerds-trivia:latest}
     restart: unless-stopped
     ports:
       - "127.0.0.1:3100:3100"

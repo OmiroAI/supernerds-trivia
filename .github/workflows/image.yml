@@ -86,8 +86,8 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           tags: |
-            omiroai/supernerds-trivia:${{ inputs.version }}
-            omiroai/supernerds-trivia:latest
+            kubja/supernerds-trivia:${{ inputs.version }}
+            kubja/supernerds-trivia:latest
           labels: |
             org.opencontainers.image.version=${{ inputs.version }}
             org.opencontainers.image.revision=${{ github.sha }}

@@ -2,7 +2,7 @@
 
 [← Project README](../README.md) · [Documentation](README.md)
 
-**Publication status:** the image is prepared for `omiroai/supernerds-trivia`, but
+**Publication status:** the image is prepared for `kubja/supernerds-trivia`, but
 its first Docker Hub publication is pending registry credentials. The pull/run
 commands below become available after that release. Until then, use the
 [Linux source setup](DEPLOYMENT.md), or build the image locally for testing.
@@ -17,7 +17,7 @@ checkout or compilation is needed when using the published image.
 | --- | --- | --- |
 | `./trivia start` or Windows/Mac Start launcher | Builds this checkout locally with Docker | **No** |
 | `docker compose -f compose.yaml up -d --build` | Builds this checkout locally with Docker | **No** |
-| `docker run … omiroai/supernerds-trivia:latest` | Pulls our prebuilt image from Docker Hub | **Yes** |
+| `docker run … kubja/supernerds-trivia:latest` | Pulls our prebuilt image from Docker Hub | **Yes** |
 | `docker compose -f compose.image.yaml up -d` | Uses our prebuilt image; no source build | **Yes**, unless you supply a local image via `TRIVIA_IMAGE` |
 
 Source builds download public base images such as Node, but do not need our app
@@ -30,7 +30,7 @@ that route already, while the first registry publication is still pending.
 Run the wizard once. Docker creates the named volume if it does not exist:
 
 ```sh
-docker run --rm -it -v trivia-data:/app/data omiroai/supernerds-trivia:latest node scripts/container-setup.mjs
+docker run --rm -it -v trivia-data:/app/data kubja/supernerds-trivia:latest node scripts/container-setup.mjs
 ```
 
 Enter the address players will use and a six-digit host PIN, or press Enter to
@@ -40,7 +40,7 @@ questions, images and SQLite state stay in `trivia-data` on your computer.
 Start the app with that **same volume**:
 
 ```sh
-docker run -d --name trivia --restart unless-stopped -p 127.0.0.1:3100:3100 -v trivia-data:/app/data omiroai/supernerds-trivia:latest
+docker run -d --name trivia --restart unless-stopped -p 127.0.0.1:3100:3100 -v trivia-data:/app/data kubja/supernerds-trivia:latest
 ```
 
 For a private preview, choose `http://localhost:3100` in the wizard and open
@@ -138,7 +138,7 @@ edited quiz a new ID, back up, stop the server and activate it:
 
 ```sh
 docker stop trivia
-docker run --rm -v trivia-data:/app/data omiroai/supernerds-trivia:latest node scripts/container-new-game.mjs --server-stopped
+docker run --rm -v trivia-data:/app/data kubja/supernerds-trivia:latest node scripts/container-new-game.mjs --server-stopped
 docker start trivia
 ```
 
@@ -165,7 +165,7 @@ After backing up, pull a tested version, stop/remove only the app container, and
 rerun the Start command with the same volume and network options:
 
 ```sh
-docker pull omiroai/supernerds-trivia:latest
+docker pull kubja/supernerds-trivia:latest
 docker stop trivia
 docker rm trivia
 ```
@@ -198,7 +198,7 @@ TRIVIA_TEST_IMAGE=supernerds-trivia:local node scripts/smoke-image.mjs
 
 For Docker Hub publishing:
 
-1. Create `omiroai/supernerds-trivia` in Docker Hub with public visibility.
+1. Create `kubja/supernerds-trivia` in Docker Hub with public visibility.
 2. In this GitHub repository's **Settings → Secrets and variables → Actions**,
    add `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`. The account/token needs push
    access to that Docker Hub repository. Never commit or paste the token in chat.
